@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import asdict
 import json
 from pathlib import Path
 
@@ -27,6 +28,10 @@ def build_parser() -> argparse.ArgumentParser:
     contradiction_parser = subparsers.add_parser("contradictions", help="List contradiction candidates")
     contradiction_parser.add_argument("--graph", required=True)
 
+    verify_parser = subparsers.add_parser("verify", help="Write verification report")
+    verify_parser.add_argument("--graph", required=True)
+    verify_parser.add_argument("--output", required=True)
+
     evaluation_parser = subparsers.add_parser("evaluate", help="Run reproducible evaluation cases")
     evaluation_parser.add_argument("--graph", required=True)
     evaluation_parser.add_argument("--output", required=True)
@@ -52,8 +57,15 @@ def command_ask(args: argparse.Namespace) -> int:
 
 def command_contradictions(args: argparse.Namespace) -> int:
     graph = load_graph(args.graph)
-    records = [record.__dict__ for record in detect_contradictions(graph)]
+    records = [asdict(record) for record in detect_contradictions(graph)]
     print(json.dumps(records, indent=2))
+    return 0
+
+
+def command_verify(args: argparse.Namespace) -> int:
+    graph = load_graph(args.graph)
+    report_path = write_verification_report(graph, args.output)
+    print(json.dumps({"verification_report": str(report_path)}, indent=2))
     return 0
 
 
@@ -74,6 +86,7 @@ def main() -> int:
         "build-graph": command_build_graph,
         "ask": command_ask,
         "contradictions": command_contradictions,
+        "verify": command_verify,
         "evaluate": command_evaluate,
     }[args.command]
     return command(args)
@@ -81,4 +94,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

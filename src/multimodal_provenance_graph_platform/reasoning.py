@@ -27,6 +27,10 @@ def iter_claims(graph: ProvenanceGraph) -> list[tuple[DocumentRecord, ClaimRecor
     return pairs
 
 
+def get_claim_lookup(graph: ProvenanceGraph) -> dict[str, tuple[DocumentRecord, ClaimRecord]]:
+    return {claim.claim_id: (document, claim) for document, claim in iter_claims(graph)}
+
+
 def retrieve_claims(graph: ProvenanceGraph, query: str, top_k: int = 5) -> list[tuple[DocumentRecord, ClaimRecord, float]]:
     query_tokens = tokenize(query)
     scored: list[tuple[DocumentRecord, ClaimRecord, float]] = []
@@ -75,6 +79,20 @@ def detect_contradictions(graph: ProvenanceGraph) -> list[ContradictionRecord]:
 def build_evidence_packet(graph: ProvenanceGraph, query: str, top_k: int = 4) -> EvidencePacket:
     retrieved = retrieve_claims(graph, query, top_k=top_k)
     contradictions = detect_contradictions(graph)
+    query_tokens = tokenize(query)
+    claim_lookup = get_claim_lookup(graph)
+
+    if {"contradiction", "conflict", "disagree"} & query_tokens and contradictions:
+        boosted_claims: list[tuple[DocumentRecord, ClaimRecord, float]] = []
+        for record in contradictions:
+            for claim_id in (record.claim_a, record.claim_b):
+                document, claim = claim_lookup[claim_id]
+                boosted_claims.append((document, claim, 1.5))
+        deduped: dict[str, tuple[DocumentRecord, ClaimRecord, float]] = {}
+        for document, claim, score in [*boosted_claims, *retrieved]:
+            deduped.setdefault(claim.claim_id, (document, claim, score))
+        retrieved = list(deduped.values())[:top_k]
+
     contradiction_pairs = {
         tuple(sorted((record.claim_a, record.claim_b))): record
         for record in contradictions
@@ -110,4 +128,3 @@ def build_evidence_packet(graph: ProvenanceGraph, query: str, top_k: int = 4) ->
         citations=sorted(citations),
         narrative=narrative,
     )
-
