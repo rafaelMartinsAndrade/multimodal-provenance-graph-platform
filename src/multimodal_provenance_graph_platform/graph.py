@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from typing import Iterable
 
+from multimodal_provenance_graph_platform.ingestion import document_from_payload
 from multimodal_provenance_graph_platform.models import (
     DocumentRecord,
     GraphEdge,
@@ -112,3 +113,12 @@ def save_graph(graph: ProvenanceGraph, output_path: str | Path) -> Path:
     destination.write_text(json.dumps(graph.to_dict(), indent=2), encoding="utf-8")
     return destination
 
+
+def load_graph(graph_path: str | Path) -> ProvenanceGraph:
+    payload = json.loads(Path(graph_path).read_text(encoding="utf-8"))
+    return ProvenanceGraph(
+        nodes=[GraphNode(**node) for node in payload.get("nodes", [])],
+        edges=[GraphEdge(**edge) for edge in payload.get("edges", [])],
+        documents=[document_from_payload(document) for document in payload.get("documents", [])],
+        build_metadata=payload.get("build_metadata", {}),
+    )
