@@ -1,0 +1,45 @@
+{
+  "cases": [
+    {
+      "case_id": "EV-001",
+      "query": "What happened to Model X false positive rate after deployment in Brazil subsidiary?",
+      "passed": true,
+      "supporting_claim_ids": [
+        "CLM-ENT-001",
+        "CLM-SCI-001",
+        "CLM-GOV-002",
+        "CLM-SCI-002"
+      ],
+      "answer": "Model X false positive rate increased to 14% in Brazil subsidiary after rollout without local taxonomy calibration. Model X reduced false positive rate from 18% to 9% on procurement anomaly review benchmark."
+    },
+    {
+      "case_id": "EV-002",
+      "query": "Which governance control is mandatory if false positive rate exceeds 12%?",
+      "passed": true,
+      "supporting_claim_ids": [
+        "CLM-GOV-002",
+        "CLM-SCI-001",
+        "CLM-ENT-001",
+        "CLM-GOV-001"
+      ],
+      "answer": "If false positive rate exceeds 12% in any subsidiary, human-only review remains mandatory until recalibration evidence is approved. Model X reduced false positive rate from 18% to 9% on procurement anomaly review benchmark."
+    },
+    {
+      "case_id": "EV-003",
+      "query": "What evidence shows contradiction between benchmark and deployment outcomes?",
+      "passed": true,
+      "supporting_claim_ids": [
+        "CLM-ENT-001",
+        "CLM-SCI-001",
+        "CLM-GOV-001",
+        "CLM-GOV-002"
+      ],
+      "answer": "Model X false positive rate increased to 14% in Brazil subsidiary after rollout without local taxonomy calibration. Model X reduced false positive rate from 18% to 9% on procurement anomaly review benchmark."
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

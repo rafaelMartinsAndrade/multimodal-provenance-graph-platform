@@ -1,0 +1,44 @@
+{
+  "query": "What contradiction exists between benchmark and deployment false positive rate outcomes for Model X?",
+  "answer": "Model X false positive rate increased to 14% in Brazil subsidiary after rollout without local taxonomy calibration. Model X reduced false positive rate from 18% to 9% on procurement anomaly review benchmark.",
+  "supporting_claim_ids": [
+    "CLM-ENT-001",
+    "CLM-SCI-001",
+    "CLM-GOV-002",
+    "CLM-SCI-002"
+  ],
+  "contradiction_ids": [
+    [
+      "CLM-ENT-001",
+      "CLM-SCI-001"
+    ]
+  ],
+  "evidence_nodes": [
+    "CLM-ENT-001",
+    "CLM-GOV-002",
+    "CLM-SCI-001",
+    "CLM-SCI-002",
+    "DOC-ENT-001",
+    "DOC-ENT-001:S1",
+    "DOC-GOV-001",
+    "DOC-GOV-001:S2",
+    "DOC-SCI-001",
+    "DOC-SCI-001:S2",
+    "ENT:analyst",
+    "ENT:brazil_subsidiary",
+    "ENT:human_review",
+    "ENT:model_x",
+    "ENT:procurement_review"
+  ],
+  "citations": [
+    "CIT-ENT-001",
+    "CIT-GOV-001",
+    "CIT-SCI-001"
+  ],
+  "narrative": [
+    "CLM-ENT-001 from DOC-ENT-001 scored 1.50: Model X false positive rate increased to 14% in Brazil subsidiary after rollout without local taxonomy calibration.",
+    "CLM-SCI-001 from DOC-SCI-001 scored 1.50: Model X reduced false positive rate from 18% to 9% on procurement anomaly review benchmark.",
+    "CLM-GOV-002 from DOC-GOV-001 scored 0.58: If false positive rate exceeds 12% in any subsidiary, human-only review remains mandatory until recalibration evidence is approved.",
+    "CLM-SCI-002 from DOC-SCI-001 scored 0.51: Model X preserved 0.91 recall under analyst supervision."
+  ]
+}

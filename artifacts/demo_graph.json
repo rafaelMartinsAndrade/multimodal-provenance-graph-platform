@@ -1,0 +1,1117 @@
+{
+  "nodes": [
+    {
+      "node_id": "DOC-ENT-001",
+      "node_type": "document",
+      "label": "Brazil Subsidiary Procurement Triage Incident Review",
+      "properties": {
+        "genre": "enterprise_incident_report",
+        "published_at": "2025-11-06",
+        "source_uri": "prepared://enterprise_incident_beta"
+      }
+    },
+    {
+      "node_id": "DOC-ENT-001:S1",
+      "node_type": "section",
+      "label": "Executive Summary",
+      "properties": {
+        "text": "After rollout without local taxonomy calibration, Model X false positive rate increased to 14% in Brazil subsidiary and overloaded human reviewers."
+      }
+    },
+    {
+      "node_id": "DOC-ENT-001:S2",
+      "node_type": "section",
+      "label": "Root Cause",
+      "properties": {
+        "text": "Vendor drift, invoice language variation, and unreviewed chart OCR errors caused precision collapse. Team restored analyst holdout queue and weekly recalibration."
+      }
+    },
+    {
+      "node_id": "ENT:model_x",
+      "node_type": "entity",
+      "label": "Model X",
+      "properties": {
+        "entity_type": "model",
+        "aliases": [
+          "MX"
+        ]
+      }
+    },
+    {
+      "node_id": "ENT:brazil_subsidiary",
+      "node_type": "entity",
+      "label": "Brazil subsidiary",
+      "properties": {
+        "entity_type": "business_unit",
+        "aliases": []
+      }
+    },
+    {
+      "node_id": "ENT:holdout_queue",
+      "node_type": "entity",
+      "label": "Analyst holdout queue",
+      "properties": {
+        "entity_type": "governance_control",
+        "aliases": []
+      }
+    },
+    {
+      "node_id": "CIT-ENT-001",
+      "node_type": "citation",
+      "label": "LatAm controls telemetry dashboard export, week 44.",
+      "properties": {
+        "citation_type": "deployment_reference",
+        "target_document_id": "DOC-SCI-001"
+      }
+    },
+    {
+      "node_id": "TBL-ENT-001",
+      "node_type": "table",
+      "label": "Incident KPI Snapshot",
+      "properties": {
+        "summary": "Shows operational overload after rollout in Brazil subsidiary.",
+        "rows": [
+          {
+            "metric": "false_positive_rate",
+            "pre_rollout_expectation": "9%",
+            "observed_incident": "14%"
+          },
+          {
+            "metric": "manual_review_backlog",
+            "pre_rollout_expectation": "120 cases",
+            "observed_incident": "410 cases"
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "FIG-ENT-001",
+      "node_type": "figure",
+      "label": "Failure cascade diagram",
+      "properties": {
+        "caption": "Diagram links OCR drift, vendor taxonomy variance, and missing holdout queue to precision collapse.",
+        "metadata": {
+          "diagram_type": "causal_graph"
+        }
+      }
+    },
+    {
+      "node_id": "CLM-ENT-001",
+      "node_type": "claim",
+      "label": "Model X false positive rate increased to 14% in Brazil subsidiary after rollout without local taxonomy calibration.",
+      "properties": {
+        "subject": "Model X",
+        "predicate": "false_positive_rate",
+        "object": "14%",
+        "polarity": "negative",
+        "confidence": 0.94,
+        "qualifiers": {
+          "context": "Brazil subsidiary",
+          "calibration": "missing"
+        }
+      }
+    },
+    {
+      "node_id": "CLM-ENT-002",
+      "node_type": "claim",
+      "label": "Weekly recalibration and analyst holdout queue were required to stabilize procurement triage.",
+      "properties": {
+        "subject": "Procurement triage",
+        "predicate": "stabilization_control",
+        "object": "weekly recalibration and analyst holdout queue",
+        "polarity": "positive",
+        "confidence": 0.89,
+        "qualifiers": {
+          "trigger": "vendor drift"
+        }
+      }
+    },
+    {
+      "node_id": "DOC-GOV-001",
+      "node_type": "document",
+      "label": "Evidence Governance Memo for Multimodal Risk Systems",
+      "properties": {
+        "genre": "governance_memo",
+        "published_at": "2026-01-12",
+        "source_uri": "prepared://governance_memo_gamma"
+      }
+    },
+    {
+      "node_id": "DOC-GOV-001:S1",
+      "node_type": "section",
+      "label": "Policy",
+      "properties": {
+        "text": "Every automated answer must cite traceable evidence packet with source sections, tables, figures, and citation lineage."
+      }
+    },
+    {
+      "node_id": "DOC-GOV-001:S2",
+      "node_type": "section",
+      "label": "Control Thresholds",
+      "properties": {
+        "text": "If false positive rate exceeds 12% in any subsidiary, human-only review remains mandatory until recalibration evidence is approved."
+      }
+    },
+    {
+      "node_id": "ENT:evidence_packet",
+      "node_type": "entity",
+      "label": "Evidence packet",
+      "properties": {
+        "entity_type": "governance_artifact",
+        "aliases": []
+      }
+    },
+    {
+      "node_id": "ENT:human_review",
+      "node_type": "entity",
+      "label": "Human-only review",
+      "properties": {
+        "entity_type": "governance_control",
+        "aliases": []
+      }
+    },
+    {
+      "node_id": "CIT-GOV-001",
+      "node_type": "citation",
+      "label": "AI Assurance Policy Board resolution 2026-01.",
+      "properties": {
+        "citation_type": "policy_resolution",
+        "target_document_id": null
+      }
+    },
+    {
+      "node_id": "CLM-GOV-001",
+      "node_type": "claim",
+      "label": "Every automated answer must cite a traceable evidence packet with section, table, figure, and citation lineage.",
+      "properties": {
+        "subject": "Automated answer",
+        "predicate": "evidence_requirement",
+        "object": "traceable evidence packet",
+        "polarity": "mandatory",
+        "confidence": 0.99,
+        "qualifiers": {
+          "required_fields": [
+            "section",
+            "table",
+            "figure",
+            "citation_lineage"
+          ]
+        }
+      }
+    },
+    {
+      "node_id": "CLM-GOV-002",
+      "node_type": "claim",
+      "label": "If false positive rate exceeds 12% in any subsidiary, human-only review remains mandatory until recalibration evidence is approved.",
+      "properties": {
+        "subject": "False positive rate",
+        "predicate": "governance_threshold",
+        "object": "12%",
+        "polarity": "mandatory",
+        "confidence": 0.97,
+        "qualifiers": {
+          "required_action": "human-only review",
+          "release_condition": "recalibration evidence approved"
+        }
+      }
+    },
+    {
+      "node_id": "DOC-SCI-001",
+      "node_type": "document",
+      "label": "Multimodal Risk Signals for Procurement Anomaly Review",
+      "properties": {
+        "genre": "scientific",
+        "published_at": "2025-02-14",
+        "source_uri": "prepared://scientific_paper_alpha"
+      }
+    },
+    {
+      "node_id": "DOC-SCI-001:S1",
+      "node_type": "section",
+      "label": "Abstract",
+      "properties": {
+        "text": "We evaluate Model X on procurement anomaly review with textual invoices, vendor metadata, and chart-derived payment summaries."
+      }
+    },
+    {
+      "node_id": "DOC-SCI-001:S2",
+      "node_type": "section",
+      "label": "Results",
+      "properties": {
+        "text": "Model X reduced false positive rate from 18% to 9% while preserving 0.91 recall on the validation benchmark. Authors note decisions remain analyst-supervised."
+      }
+    },
+    {
+      "node_id": "DOC-SCI-001:S3",
+      "node_type": "section",
+      "label": "Discussion",
+      "properties": {
+        "text": "Performance gains degrade when vendor taxonomies drift across subsidiaries, requiring quarterly recalibration and manual review thresholds."
+      }
+    },
+    {
+      "node_id": "ENT:procurement_review",
+      "node_type": "entity",
+      "label": "Procurement anomaly review",
+      "properties": {
+        "entity_type": "workflow",
+        "aliases": []
+      }
+    },
+    {
+      "node_id": "ENT:analyst",
+      "node_type": "entity",
+      "label": "Analyst supervision",
+      "properties": {
+        "entity_type": "governance_control",
+        "aliases": []
+      }
+    },
+    {
+      "node_id": "CIT-SCI-001",
+      "node_type": "citation",
+      "label": "Chen et al. internal validation benchmark, appendix A.",
+      "properties": {
+        "citation_type": "appendix_reference",
+        "target_document_id": "DOC-MEM-001"
+      }
+    },
+    {
+      "node_id": "TBL-SCI-001",
+      "node_type": "table",
+      "label": "Validation Metrics",
+      "properties": {
+        "summary": "Compares baseline heuristic review and Model X across false positive rate and recall.",
+        "rows": [
+          {
+            "metric": "false_positive_rate",
+            "baseline": "18%",
+            "model_x": "9%"
+          },
+          {
+            "metric": "recall",
+            "baseline": "0.88",
+            "model_x": "0.91"
+          }
+        ]
+      }
+    },
+    {
+      "node_id": "FIG-SCI-001",
+      "node_type": "figure",
+      "label": "Benchmark operating curve",
+      "properties": {
+        "caption": "Operating curve shows Model X maintains recall above 0.9 with lower false positives than rules-only baseline.",
+        "metadata": {
+          "modalities": [
+            "text",
+            "metadata",
+            "chart"
+          ]
+        }
+      }
+    },
+    {
+      "node_id": "CLM-SCI-001",
+      "node_type": "claim",
+      "label": "Model X reduced false positive rate from 18% to 9% on procurement anomaly review benchmark.",
+      "properties": {
+        "subject": "Model X",
+        "predicate": "false_positive_rate",
+        "object": "9%",
+        "polarity": "positive",
+        "confidence": 0.96,
+        "qualifiers": {
+          "baseline": "18%",
+          "dataset": "validation benchmark",
+          "subsidiary_scope": "mixed"
+        }
+      }
+    },
+    {
+      "node_id": "CLM-SCI-002",
+      "node_type": "claim",
+      "label": "Model X preserved 0.91 recall under analyst supervision.",
+      "properties": {
+        "subject": "Model X",
+        "predicate": "recall",
+        "object": "0.91",
+        "polarity": "positive",
+        "confidence": 0.93,
+        "qualifiers": {
+          "governance": "analyst-supervised"
+        }
+      }
+    },
+    {
+      "node_id": "CLM-SCI-003",
+      "node_type": "claim",
+      "label": "Vendor taxonomy drift degrades cross-subsidiary performance and requires quarterly recalibration.",
+      "properties": {
+        "subject": "Vendor taxonomy drift",
+        "predicate": "recalibration_requirement",
+        "object": "quarterly",
+        "polarity": "warning",
+        "confidence": 0.87,
+        "qualifiers": {
+          "failure_mode": "cross-subsidiary drift"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "DOC-ENT-001",
+      "target": "DOC-ENT-001:S1",
+      "relation": "contains_section",
+      "properties": {}
+    },
+    {
+      "source": "DOC-ENT-001",
+      "target": "DOC-ENT-001:S2",
+      "relation": "contains_section",
+      "properties": {}
+    },
+    {
+      "source": "DOC-ENT-001",
+      "target": "ENT:model_x",
+      "relation": "mentions_entity",
+      "properties": {}
+    },
+    {
+      "source": "DOC-ENT-001",
+      "target": "ENT:brazil_subsidiary",
+      "relation": "mentions_entity",
+      "properties": {}
+    },
+    {
+      "source": "DOC-ENT-001",
+      "target": "ENT:holdout_queue",
+      "relation": "mentions_entity",
+      "properties": {}
+    },
+    {
+      "source": "DOC-ENT-001",
+      "target": "CIT-ENT-001",
+      "relation": "contains_citation",
+      "properties": {}
+    },
+    {
+      "source": "CIT-ENT-001",
+      "target": "DOC-SCI-001",
+      "relation": "references_document",
+      "properties": {}
+    },
+    {
+      "source": "DOC-ENT-001",
+      "target": "TBL-ENT-001",
+      "relation": "contains_table",
+      "properties": {}
+    },
+    {
+      "source": "DOC-ENT-001:S1",
+      "target": "TBL-ENT-001",
+      "relation": "section_has_table",
+      "properties": {}
+    },
+    {
+      "source": "DOC-ENT-001",
+      "target": "FIG-ENT-001",
+      "relation": "contains_figure",
+      "properties": {}
+    },
+    {
+      "source": "DOC-ENT-001:S2",
+      "target": "FIG-ENT-001",
+      "relation": "section_has_figure",
+      "properties": {}
+    },
+    {
+      "source": "DOC-ENT-001",
+      "target": "CLM-ENT-001",
+      "relation": "contains_claim",
+      "properties": {}
+    },
+    {
+      "source": "DOC-ENT-001:S1",
+      "target": "CLM-ENT-001",
+      "relation": "section_has_claim",
+      "properties": {}
+    },
+    {
+      "source": "CLM-ENT-001",
+      "target": "ENT:model_x",
+      "relation": "mentions_entity",
+      "properties": {}
+    },
+    {
+      "source": "CLM-ENT-001",
+      "target": "ENT:brazil_subsidiary",
+      "relation": "mentions_entity",
+      "properties": {}
+    },
+    {
+      "source": "CLM-ENT-001",
+      "target": "CIT-ENT-001",
+      "relation": "supported_by_citation",
+      "properties": {}
+    },
+    {
+      "source": "CLM-ENT-001",
+      "target": "TBL-ENT-001",
+      "relation": "grounded_by_table",
+      "properties": {}
+    },
+    {
+      "source": "DOC-ENT-001",
+      "target": "CLM-ENT-002",
+      "relation": "contains_claim",
+      "properties": {}
+    },
+    {
+      "source": "DOC-ENT-001:S2",
+      "target": "CLM-ENT-002",
+      "relation": "section_has_claim",
+      "properties": {}
+    },
+    {
+      "source": "CLM-ENT-002",
+      "target": "ENT:holdout_queue",
+      "relation": "mentions_entity",
+      "properties": {}
+    },
+    {
+      "source": "CLM-ENT-002",
+      "target": "FIG-ENT-001",
+      "relation": "grounded_by_figure",
+      "properties": {}
+    },
+    {
+      "source": "DOC-GOV-001",
+      "target": "DOC-GOV-001:S1",
+      "relation": "contains_section",
+      "properties": {}
+    },
+    {
+      "source": "DOC-GOV-001",
+      "target": "DOC-GOV-001:S2",
+      "relation": "contains_section",
+      "properties": {}
+    },
+    {
+      "source": "DOC-GOV-001",
+      "target": "ENT:evidence_packet",
+      "relation": "mentions_entity",
+      "properties": {}
+    },
+    {
+      "source": "DOC-GOV-001",
+      "target": "ENT:human_review",
+      "relation": "mentions_entity",
+      "properties": {}
+    },
+    {
+      "source": "DOC-GOV-001",
+      "target": "CIT-GOV-001",
+      "relation": "contains_citation",
+      "properties": {}
+    },
+    {
+      "source": "DOC-GOV-001",
+      "target": "CLM-GOV-001",
+      "relation": "contains_claim",
+      "properties": {}
+    },
+    {
+      "source": "DOC-GOV-001:S1",
+      "target": "CLM-GOV-001",
+      "relation": "section_has_claim",
+      "properties": {}
+    },
+    {
+      "source": "CLM-GOV-001",
+      "target": "ENT:evidence_packet",
+      "relation": "mentions_entity",
+      "properties": {}
+    },
+    {
+      "source": "DOC-GOV-001",
+      "target": "CLM-GOV-002",
+      "relation": "contains_claim",
+      "properties": {}
+    },
+    {
+      "source": "DOC-GOV-001:S2",
+      "target": "CLM-GOV-002",
+      "relation": "section_has_claim",
+      "properties": {}
+    },
+    {
+      "source": "CLM-GOV-002",
+      "target": "ENT:human_review",
+      "relation": "mentions_entity",
+      "properties": {}
+    },
+    {
+      "source": "CLM-GOV-002",
+      "target": "CIT-GOV-001",
+      "relation": "supported_by_citation",
+      "properties": {}
+    },
+    {
+      "source": "DOC-SCI-001",
+      "target": "DOC-SCI-001:S1",
+      "relation": "contains_section",
+      "properties": {}
+    },
+    {
+      "source": "DOC-SCI-001",
+      "target": "DOC-SCI-001:S2",
+      "relation": "contains_section",
+      "properties": {}
+    },
+    {
+      "source": "DOC-SCI-001",
+      "target": "DOC-SCI-001:S3",
+      "relation": "contains_section",
+      "properties": {}
+    },
+    {
+      "source": "DOC-SCI-001",
+      "target": "ENT:model_x",
+      "relation": "mentions_entity",
+      "properties": {}
+    },
+    {
+      "source": "DOC-SCI-001",
+      "target": "ENT:procurement_review",
+      "relation": "mentions_entity",
+      "properties": {}
+    },
+    {
+      "source": "DOC-SCI-001",
+      "target": "ENT:analyst",
+      "relation": "mentions_entity",
+      "properties": {}
+    },
+    {
+      "source": "DOC-SCI-001",
+      "target": "CIT-SCI-001",
+      "relation": "contains_citation",
+      "properties": {}
+    },
+    {
+      "source": "DOC-SCI-001",
+      "target": "TBL-SCI-001",
+      "relation": "contains_table",
+      "properties": {}
+    },
+    {
+      "source": "DOC-SCI-001:S2",
+      "target": "TBL-SCI-001",
+      "relation": "section_has_table",
+      "properties": {}
+    },
+    {
+      "source": "DOC-SCI-001",
+      "target": "FIG-SCI-001",
+      "relation": "contains_figure",
+      "properties": {}
+    },
+    {
+      "source": "DOC-SCI-001:S2",
+      "target": "FIG-SCI-001",
+      "relation": "section_has_figure",
+      "properties": {}
+    },
+    {
+      "source": "DOC-SCI-001",
+      "target": "CLM-SCI-001",
+      "relation": "contains_claim",
+      "properties": {}
+    },
+    {
+      "source": "DOC-SCI-001:S2",
+      "target": "CLM-SCI-001",
+      "relation": "section_has_claim",
+      "properties": {}
+    },
+    {
+      "source": "CLM-SCI-001",
+      "target": "ENT:model_x",
+      "relation": "mentions_entity",
+      "properties": {}
+    },
+    {
+      "source": "CLM-SCI-001",
+      "target": "ENT:procurement_review",
+      "relation": "mentions_entity",
+      "properties": {}
+    },
+    {
+      "source": "CLM-SCI-001",
+      "target": "CIT-SCI-001",
+      "relation": "supported_by_citation",
+      "properties": {}
+    },
+    {
+      "source": "CLM-SCI-001",
+      "target": "TBL-SCI-001",
+      "relation": "grounded_by_table",
+      "properties": {}
+    },
+    {
+      "source": "CLM-SCI-001",
+      "target": "FIG-SCI-001",
+      "relation": "grounded_by_figure",
+      "properties": {}
+    },
+    {
+      "source": "DOC-SCI-001",
+      "target": "CLM-SCI-002",
+      "relation": "contains_claim",
+      "properties": {}
+    },
+    {
+      "source": "DOC-SCI-001:S2",
+      "target": "CLM-SCI-002",
+      "relation": "section_has_claim",
+      "properties": {}
+    },
+    {
+      "source": "CLM-SCI-002",
+      "target": "ENT:model_x",
+      "relation": "mentions_entity",
+      "properties": {}
+    },
+    {
+      "source": "CLM-SCI-002",
+      "target": "ENT:analyst",
+      "relation": "mentions_entity",
+      "properties": {}
+    },
+    {
+      "source": "CLM-SCI-002",
+      "target": "TBL-SCI-001",
+      "relation": "grounded_by_table",
+      "properties": {}
+    },
+    {
+      "source": "CLM-SCI-002",
+      "target": "FIG-SCI-001",
+      "relation": "grounded_by_figure",
+      "properties": {}
+    },
+    {
+      "source": "DOC-SCI-001",
+      "target": "CLM-SCI-003",
+      "relation": "contains_claim",
+      "properties": {}
+    },
+    {
+      "source": "DOC-SCI-001:S3",
+      "target": "CLM-SCI-003",
+      "relation": "section_has_claim",
+      "properties": {}
+    },
+    {
+      "source": "CLM-SCI-003",
+      "target": "ENT:model_x",
+      "relation": "mentions_entity",
+      "properties": {}
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "DOC-ENT-001",
+      "title": "Brazil Subsidiary Procurement Triage Incident Review",
+      "genre": "enterprise_incident_report",
+      "source_uri": "prepared://enterprise_incident_beta",
+      "published_at": "2025-11-06",
+      "authors": [
+        "Risk Engineering Council",
+        "LatAm Controls Office"
+      ],
+      "sections": [
+        {
+          "section_id": "DOC-ENT-001:S1",
+          "heading": "Executive Summary",
+          "text": "After rollout without local taxonomy calibration, Model X false positive rate increased to 14% in Brazil subsidiary and overloaded human reviewers."
+        },
+        {
+          "section_id": "DOC-ENT-001:S2",
+          "heading": "Root Cause",
+          "text": "Vendor drift, invoice language variation, and unreviewed chart OCR errors caused precision collapse. Team restored analyst holdout queue and weekly recalibration."
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "ENT:model_x",
+          "name": "Model X",
+          "entity_type": "model",
+          "aliases": [
+            "MX"
+          ]
+        },
+        {
+          "entity_id": "ENT:brazil_subsidiary",
+          "name": "Brazil subsidiary",
+          "entity_type": "business_unit",
+          "aliases": []
+        },
+        {
+          "entity_id": "ENT:holdout_queue",
+          "name": "Analyst holdout queue",
+          "entity_type": "governance_control",
+          "aliases": []
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "CLM-ENT-001",
+          "section_id": "DOC-ENT-001:S1",
+          "text": "Model X false positive rate increased to 14% in Brazil subsidiary after rollout without local taxonomy calibration.",
+          "subject": "Model X",
+          "predicate": "false_positive_rate",
+          "object": "14%",
+          "polarity": "negative",
+          "confidence": 0.94,
+          "evidence_span": "false positive rate increased to 14%",
+          "entity_ids": [
+            "ENT:model_x",
+            "ENT:brazil_subsidiary"
+          ],
+          "citation_ids": [
+            "CIT-ENT-001"
+          ],
+          "qualifiers": {
+            "context": "Brazil subsidiary",
+            "calibration": "missing"
+          }
+        },
+        {
+          "claim_id": "CLM-ENT-002",
+          "section_id": "DOC-ENT-001:S2",
+          "text": "Weekly recalibration and analyst holdout queue were required to stabilize procurement triage.",
+          "subject": "Procurement triage",
+          "predicate": "stabilization_control",
+          "object": "weekly recalibration and analyst holdout queue",
+          "polarity": "positive",
+          "confidence": 0.89,
+          "evidence_span": "restored analyst holdout queue and weekly recalibration",
+          "entity_ids": [
+            "ENT:holdout_queue"
+          ],
+          "citation_ids": [],
+          "qualifiers": {
+            "trigger": "vendor drift"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "TBL-ENT-001",
+          "section_id": "DOC-ENT-001:S1",
+          "title": "Incident KPI Snapshot",
+          "summary": "Shows operational overload after rollout in Brazil subsidiary.",
+          "rows": [
+            {
+              "metric": "false_positive_rate",
+              "pre_rollout_expectation": "9%",
+              "observed_incident": "14%"
+            },
+            {
+              "metric": "manual_review_backlog",
+              "pre_rollout_expectation": "120 cases",
+              "observed_incident": "410 cases"
+            }
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "figure_id": "FIG-ENT-001",
+          "section_id": "DOC-ENT-001:S2",
+          "title": "Failure cascade diagram",
+          "caption": "Diagram links OCR drift, vendor taxonomy variance, and missing holdout queue to precision collapse.",
+          "metadata": {
+            "diagram_type": "causal_graph"
+          }
+        }
+      ],
+      "citations": [
+        {
+          "citation_id": "CIT-ENT-001",
+          "raw_text": "LatAm controls telemetry dashboard export, week 44.",
+          "target_document_id": "DOC-SCI-001",
+          "citation_type": "deployment_reference"
+        }
+      ],
+      "metadata": {
+        "domain": "enterprise_risk",
+        "prepared_asset": true
+      }
+    },
+    {
+      "document_id": "DOC-GOV-001",
+      "title": "Evidence Governance Memo for Multimodal Risk Systems",
+      "genre": "governance_memo",
+      "source_uri": "prepared://governance_memo_gamma",
+      "published_at": "2026-01-12",
+      "authors": [
+        "Enterprise AI Assurance Office"
+      ],
+      "sections": [
+        {
+          "section_id": "DOC-GOV-001:S1",
+          "heading": "Policy",
+          "text": "Every automated answer must cite traceable evidence packet with source sections, tables, figures, and citation lineage."
+        },
+        {
+          "section_id": "DOC-GOV-001:S2",
+          "heading": "Control Thresholds",
+          "text": "If false positive rate exceeds 12% in any subsidiary, human-only review remains mandatory until recalibration evidence is approved."
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "ENT:evidence_packet",
+          "name": "Evidence packet",
+          "entity_type": "governance_artifact",
+          "aliases": []
+        },
+        {
+          "entity_id": "ENT:human_review",
+          "name": "Human-only review",
+          "entity_type": "governance_control",
+          "aliases": []
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "CLM-GOV-001",
+          "section_id": "DOC-GOV-001:S1",
+          "text": "Every automated answer must cite a traceable evidence packet with section, table, figure, and citation lineage.",
+          "subject": "Automated answer",
+          "predicate": "evidence_requirement",
+          "object": "traceable evidence packet",
+          "polarity": "mandatory",
+          "confidence": 0.99,
+          "evidence_span": "must cite traceable evidence packet",
+          "entity_ids": [
+            "ENT:evidence_packet"
+          ],
+          "citation_ids": [],
+          "qualifiers": {
+            "required_fields": [
+              "section",
+              "table",
+              "figure",
+              "citation_lineage"
+            ]
+          }
+        },
+        {
+          "claim_id": "CLM-GOV-002",
+          "section_id": "DOC-GOV-001:S2",
+          "text": "If false positive rate exceeds 12% in any subsidiary, human-only review remains mandatory until recalibration evidence is approved.",
+          "subject": "False positive rate",
+          "predicate": "governance_threshold",
+          "object": "12%",
+          "polarity": "mandatory",
+          "confidence": 0.97,
+          "evidence_span": "exceeds 12% in any subsidiary",
+          "entity_ids": [
+            "ENT:human_review"
+          ],
+          "citation_ids": [
+            "CIT-GOV-001"
+          ],
+          "qualifiers": {
+            "required_action": "human-only review",
+            "release_condition": "recalibration evidence approved"
+          }
+        }
+      ],
+      "tables": [],
+      "figures": [],
+      "citations": [
+        {
+          "citation_id": "CIT-GOV-001",
+          "raw_text": "AI Assurance Policy Board resolution 2026-01.",
+          "target_document_id": null,
+          "citation_type": "policy_resolution"
+        }
+      ],
+      "metadata": {
+        "domain": "governance",
+        "prepared_asset": true
+      }
+    },
+    {
+      "document_id": "DOC-SCI-001",
+      "title": "Multimodal Risk Signals for Procurement Anomaly Review",
+      "genre": "scientific",
+      "source_uri": "prepared://scientific_paper_alpha",
+      "published_at": "2025-02-14",
+      "authors": [
+        "Iris Chen",
+        "Mateo Silva",
+        "Nora Becker"
+      ],
+      "sections": [
+        {
+          "section_id": "DOC-SCI-001:S1",
+          "heading": "Abstract",
+          "text": "We evaluate Model X on procurement anomaly review with textual invoices, vendor metadata, and chart-derived payment summaries."
+        },
+        {
+          "section_id": "DOC-SCI-001:S2",
+          "heading": "Results",
+          "text": "Model X reduced false positive rate from 18% to 9% while preserving 0.91 recall on the validation benchmark. Authors note decisions remain analyst-supervised."
+        },
+        {
+          "section_id": "DOC-SCI-001:S3",
+          "heading": "Discussion",
+          "text": "Performance gains degrade when vendor taxonomies drift across subsidiaries, requiring quarterly recalibration and manual review thresholds."
+        }
+      ],
+      "entities": [
+        {
+          "entity_id": "ENT:model_x",
+          "name": "Model X",
+          "entity_type": "model",
+          "aliases": [
+            "MX"
+          ]
+        },
+        {
+          "entity_id": "ENT:procurement_review",
+          "name": "Procurement anomaly review",
+          "entity_type": "workflow",
+          "aliases": []
+        },
+        {
+          "entity_id": "ENT:analyst",
+          "name": "Analyst supervision",
+          "entity_type": "governance_control",
+          "aliases": []
+        }
+      ],
+      "claims": [
+        {
+          "claim_id": "CLM-SCI-001",
+          "section_id": "DOC-SCI-001:S2",
+          "text": "Model X reduced false positive rate from 18% to 9% on procurement anomaly review benchmark.",
+          "subject": "Model X",
+          "predicate": "false_positive_rate",
+          "object": "9%",
+          "polarity": "positive",
+          "confidence": 0.96,
+          "evidence_span": "reduced false positive rate from 18% to 9%",
+          "entity_ids": [
+            "ENT:model_x",
+            "ENT:procurement_review"
+          ],
+          "citation_ids": [
+            "CIT-SCI-001"
+          ],
+          "qualifiers": {
+            "baseline": "18%",
+            "dataset": "validation benchmark",
+            "subsidiary_scope": "mixed"
+          }
+        },
+        {
+          "claim_id": "CLM-SCI-002",
+          "section_id": "DOC-SCI-001:S2",
+          "text": "Model X preserved 0.91 recall under analyst supervision.",
+          "subject": "Model X",
+          "predicate": "recall",
+          "object": "0.91",
+          "polarity": "positive",
+          "confidence": 0.93,
+          "evidence_span": "preserving 0.91 recall",
+          "entity_ids": [
+            "ENT:model_x",
+            "ENT:analyst"
+          ],
+          "citation_ids": [],
+          "qualifiers": {
+            "governance": "analyst-supervised"
+          }
+        },
+        {
+          "claim_id": "CLM-SCI-003",
+          "section_id": "DOC-SCI-001:S3",
+          "text": "Vendor taxonomy drift degrades cross-subsidiary performance and requires quarterly recalibration.",
+          "subject": "Vendor taxonomy drift",
+          "predicate": "recalibration_requirement",
+          "object": "quarterly",
+          "polarity": "warning",
+          "confidence": 0.87,
+          "evidence_span": "requiring quarterly recalibration",
+          "entity_ids": [
+            "ENT:model_x"
+          ],
+          "citation_ids": [],
+          "qualifiers": {
+            "failure_mode": "cross-subsidiary drift"
+          }
+        }
+      ],
+      "tables": [
+        {
+          "table_id": "TBL-SCI-001",
+          "section_id": "DOC-SCI-001:S2",
+          "title": "Validation Metrics",
+          "summary": "Compares baseline heuristic review and Model X across false positive rate and recall.",
+          "rows": [
+            {
+              "metric": "false_positive_rate",
+              "baseline": "18%",
+              "model_x": "9%"
+            },
+            {
+              "metric": "recall",
+              "baseline": "0.88",
+              "model_x": "0.91"
+            }
+          ]
+        }
+      ],
+      "figures": [
+        {
+          "figure_id": "FIG-SCI-001",
+          "section_id": "DOC-SCI-001:S2",
+          "title": "Benchmark operating curve",
+          "caption": "Operating curve shows Model X maintains recall above 0.9 with lower false positives than rules-only baseline.",
+          "metadata": {
+            "modalities": [
+              "text",
+              "metadata",
+              "chart"
+            ]
+          }
+        }
+      ],
+      "citations": [
+        {
+          "citation_id": "CIT-SCI-001",
+          "raw_text": "Chen et al. internal validation benchmark, appendix A.",
+          "target_document_id": "DOC-MEM-001",
+          "citation_type": "appendix_reference"
+        }
+      ],
+      "metadata": {
+        "domain": "procurement",
+        "prepared_asset": true
+      }
+    }
+  ],
+  "build_metadata": {
+    "generated_at": "2026-07-22T16:54:56.505974+00:00",
+    "document_count": 3,
+    "builder": "multimodal-provenance-graph-platform"
+  }
+}
