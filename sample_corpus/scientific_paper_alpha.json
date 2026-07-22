@@ -1,0 +1,161 @@
+{
+  "document_id": "DOC-SCI-001",
+  "title": "Multimodal Risk Signals for Procurement Anomaly Review",
+  "genre": "scientific",
+  "source_uri": "prepared://scientific_paper_alpha",
+  "published_at": "2025-02-14",
+  "authors": [
+    "Iris Chen",
+    "Mateo Silva",
+    "Nora Becker"
+  ],
+  "sections": [
+    {
+      "section_id": "DOC-SCI-001:S1",
+      "heading": "Abstract",
+      "text": "We evaluate Model X on procurement anomaly review with textual invoices, vendor metadata, and chart-derived payment summaries."
+    },
+    {
+      "section_id": "DOC-SCI-001:S2",
+      "heading": "Results",
+      "text": "Model X reduced false positive rate from 18% to 9% while preserving 0.91 recall on the validation benchmark. Authors note decisions remain analyst-supervised."
+    },
+    {
+      "section_id": "DOC-SCI-001:S3",
+      "heading": "Discussion",
+      "text": "Performance gains degrade when vendor taxonomies drift across subsidiaries, requiring quarterly recalibration and manual review thresholds."
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "ENT:model_x",
+      "name": "Model X",
+      "entity_type": "model",
+      "aliases": [
+        "MX"
+      ]
+    },
+    {
+      "entity_id": "ENT:procurement_review",
+      "name": "Procurement anomaly review",
+      "entity_type": "workflow",
+      "aliases": []
+    },
+    {
+      "entity_id": "ENT:analyst",
+      "name": "Analyst supervision",
+      "entity_type": "governance_control",
+      "aliases": []
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "CLM-SCI-001",
+      "section_id": "DOC-SCI-001:S2",
+      "text": "Model X reduced false positive rate from 18% to 9% on procurement anomaly review benchmark.",
+      "subject": "Model X",
+      "predicate": "false_positive_rate",
+      "object": "9%",
+      "polarity": "positive",
+      "confidence": 0.96,
+      "evidence_span": "reduced false positive rate from 18% to 9%",
+      "entity_ids": [
+        "ENT:model_x",
+        "ENT:procurement_review"
+      ],
+      "citation_ids": [
+        "CIT-SCI-001"
+      ],
+      "qualifiers": {
+        "baseline": "18%",
+        "dataset": "validation benchmark",
+        "subsidiary_scope": "mixed"
+      }
+    },
+    {
+      "claim_id": "CLM-SCI-002",
+      "section_id": "DOC-SCI-001:S2",
+      "text": "Model X preserved 0.91 recall under analyst supervision.",
+      "subject": "Model X",
+      "predicate": "recall",
+      "object": "0.91",
+      "polarity": "positive",
+      "confidence": 0.93,
+      "evidence_span": "preserving 0.91 recall",
+      "entity_ids": [
+        "ENT:model_x",
+        "ENT:analyst"
+      ],
+      "citation_ids": [],
+      "qualifiers": {
+        "governance": "analyst-supervised"
+      }
+    },
+    {
+      "claim_id": "CLM-SCI-003",
+      "section_id": "DOC-SCI-001:S3",
+      "text": "Vendor taxonomy drift degrades cross-subsidiary performance and requires quarterly recalibration.",
+      "subject": "Vendor taxonomy drift",
+      "predicate": "recalibration_requirement",
+      "object": "quarterly",
+      "polarity": "warning",
+      "confidence": 0.87,
+      "evidence_span": "requiring quarterly recalibration",
+      "entity_ids": [
+        "ENT:model_x"
+      ],
+      "citation_ids": [],
+      "qualifiers": {
+        "failure_mode": "cross-subsidiary drift"
+      }
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "TBL-SCI-001",
+      "section_id": "DOC-SCI-001:S2",
+      "title": "Validation Metrics",
+      "summary": "Compares baseline heuristic review and Model X across false positive rate and recall.",
+      "rows": [
+        {
+          "metric": "false_positive_rate",
+          "baseline": "18%",
+          "model_x": "9%"
+        },
+        {
+          "metric": "recall",
+          "baseline": "0.88",
+          "model_x": "0.91"
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "figure_id": "FIG-SCI-001",
+      "section_id": "DOC-SCI-001:S2",
+      "title": "Benchmark operating curve",
+      "caption": "Operating curve shows Model X maintains recall above 0.9 with lower false positives than rules-only baseline.",
+      "metadata": {
+        "modalities": [
+          "text",
+          "metadata",
+          "chart"
+        ]
+      }
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "CIT-SCI-001",
+      "raw_text": "Chen et al. internal validation benchmark, appendix A.",
+      "target_document_id": "DOC-MEM-001",
+      "citation_type": "appendix_reference"
+    }
+  ],
+  "metadata": {
+    "domain": "procurement",
+    "prepared_asset": true
+  }
+}
+

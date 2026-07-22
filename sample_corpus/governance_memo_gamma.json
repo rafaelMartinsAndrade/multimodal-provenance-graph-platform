@@ -1,0 +1,96 @@
+{
+  "document_id": "DOC-GOV-001",
+  "title": "Evidence Governance Memo for Multimodal Risk Systems",
+  "genre": "governance_memo",
+  "source_uri": "prepared://governance_memo_gamma",
+  "published_at": "2026-01-12",
+  "authors": [
+    "Enterprise AI Assurance Office"
+  ],
+  "sections": [
+    {
+      "section_id": "DOC-GOV-001:S1",
+      "heading": "Policy",
+      "text": "Every automated answer must cite traceable evidence packet with source sections, tables, figures, and citation lineage."
+    },
+    {
+      "section_id": "DOC-GOV-001:S2",
+      "heading": "Control Thresholds",
+      "text": "If false positive rate exceeds 12% in any subsidiary, human-only review remains mandatory until recalibration evidence is approved."
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "ENT:evidence_packet",
+      "name": "Evidence packet",
+      "entity_type": "governance_artifact",
+      "aliases": []
+    },
+    {
+      "entity_id": "ENT:human_review",
+      "name": "Human-only review",
+      "entity_type": "governance_control",
+      "aliases": []
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "CLM-GOV-001",
+      "section_id": "DOC-GOV-001:S1",
+      "text": "Every automated answer must cite a traceable evidence packet with section, table, figure, and citation lineage.",
+      "subject": "Automated answer",
+      "predicate": "evidence_requirement",
+      "object": "traceable evidence packet",
+      "polarity": "mandatory",
+      "confidence": 0.99,
+      "evidence_span": "must cite traceable evidence packet",
+      "entity_ids": [
+        "ENT:evidence_packet"
+      ],
+      "citation_ids": [],
+      "qualifiers": {
+        "required_fields": [
+          "section",
+          "table",
+          "figure",
+          "citation_lineage"
+        ]
+      }
+    },
+    {
+      "claim_id": "CLM-GOV-002",
+      "section_id": "DOC-GOV-001:S2",
+      "text": "If false positive rate exceeds 12% in any subsidiary, human-only review remains mandatory until recalibration evidence is approved.",
+      "subject": "False positive rate",
+      "predicate": "governance_threshold",
+      "object": "12%",
+      "polarity": "mandatory",
+      "confidence": 0.97,
+      "evidence_span": "exceeds 12% in any subsidiary",
+      "entity_ids": [
+        "ENT:human_review"
+      ],
+      "citation_ids": [
+        "CIT-GOV-001"
+      ],
+      "qualifiers": {
+        "required_action": "human-only review",
+        "release_condition": "recalibration evidence approved"
+      }
+    }
+  ],
+  "tables": [],
+  "figures": [],
+  "citations": [
+    {
+      "citation_id": "CIT-GOV-001",
+      "raw_text": "AI Assurance Policy Board resolution 2026-01.",
+      "target_document_id": null,
+      "citation_type": "policy_resolution"
+    }
+  ],
+  "metadata": {
+    "domain": "governance",
+    "prepared_asset": true
+  }
+}

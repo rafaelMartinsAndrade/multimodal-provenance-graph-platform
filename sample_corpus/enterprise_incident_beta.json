@@ -1,0 +1,131 @@
+{
+  "document_id": "DOC-ENT-001",
+  "title": "Brazil Subsidiary Procurement Triage Incident Review",
+  "genre": "enterprise_incident_report",
+  "source_uri": "prepared://enterprise_incident_beta",
+  "published_at": "2025-11-06",
+  "authors": [
+    "Risk Engineering Council",
+    "LatAm Controls Office"
+  ],
+  "sections": [
+    {
+      "section_id": "DOC-ENT-001:S1",
+      "heading": "Executive Summary",
+      "text": "After rollout without local taxonomy calibration, Model X false positive rate increased to 14% in Brazil subsidiary and overloaded human reviewers."
+    },
+    {
+      "section_id": "DOC-ENT-001:S2",
+      "heading": "Root Cause",
+      "text": "Vendor drift, invoice language variation, and unreviewed chart OCR errors caused precision collapse. Team restored analyst holdout queue and weekly recalibration."
+    }
+  ],
+  "entities": [
+    {
+      "entity_id": "ENT:model_x",
+      "name": "Model X",
+      "entity_type": "model",
+      "aliases": [
+        "MX"
+      ]
+    },
+    {
+      "entity_id": "ENT:brazil_subsidiary",
+      "name": "Brazil subsidiary",
+      "entity_type": "business_unit",
+      "aliases": []
+    },
+    {
+      "entity_id": "ENT:holdout_queue",
+      "name": "Analyst holdout queue",
+      "entity_type": "governance_control",
+      "aliases": []
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "CLM-ENT-001",
+      "section_id": "DOC-ENT-001:S1",
+      "text": "Model X false positive rate increased to 14% in Brazil subsidiary after rollout without local taxonomy calibration.",
+      "subject": "Model X",
+      "predicate": "false_positive_rate",
+      "object": "14%",
+      "polarity": "negative",
+      "confidence": 0.94,
+      "evidence_span": "false positive rate increased to 14%",
+      "entity_ids": [
+        "ENT:model_x",
+        "ENT:brazil_subsidiary"
+      ],
+      "citation_ids": [
+        "CIT-ENT-001"
+      ],
+      "qualifiers": {
+        "context": "Brazil subsidiary",
+        "calibration": "missing"
+      }
+    },
+    {
+      "claim_id": "CLM-ENT-002",
+      "section_id": "DOC-ENT-001:S2",
+      "text": "Weekly recalibration and analyst holdout queue were required to stabilize procurement triage.",
+      "subject": "Procurement triage",
+      "predicate": "stabilization_control",
+      "object": "weekly recalibration and analyst holdout queue",
+      "polarity": "positive",
+      "confidence": 0.89,
+      "evidence_span": "restored analyst holdout queue and weekly recalibration",
+      "entity_ids": [
+        "ENT:holdout_queue"
+      ],
+      "citation_ids": [],
+      "qualifiers": {
+        "trigger": "vendor drift"
+      }
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "TBL-ENT-001",
+      "section_id": "DOC-ENT-001:S1",
+      "title": "Incident KPI Snapshot",
+      "summary": "Shows operational overload after rollout in Brazil subsidiary.",
+      "rows": [
+        {
+          "metric": "false_positive_rate",
+          "pre_rollout_expectation": "9%",
+          "observed_incident": "14%"
+        },
+        {
+          "metric": "manual_review_backlog",
+          "pre_rollout_expectation": "120 cases",
+          "observed_incident": "410 cases"
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "figure_id": "FIG-ENT-001",
+      "section_id": "DOC-ENT-001:S2",
+      "title": "Failure cascade diagram",
+      "caption": "Diagram links OCR drift, vendor taxonomy variance, and missing holdout queue to precision collapse.",
+      "metadata": {
+        "diagram_type": "causal_graph"
+      }
+    }
+  ],
+  "citations": [
+    {
+      "citation_id": "CIT-ENT-001",
+      "raw_text": "LatAm controls telemetry dashboard export, week 44.",
+      "target_document_id": "DOC-SCI-001",
+      "citation_type": "deployment_reference"
+    }
+  ],
+  "metadata": {
+    "domain": "enterprise_risk",
+    "prepared_asset": true
+  }
+}
+
